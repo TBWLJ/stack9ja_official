@@ -7,26 +7,38 @@ const services = [
   {
     icon: Code2,
     no: "01",
-    title: "Web platforms",
-    text: "Purpose-built web apps, customer portals and internal tools that make complex work feel simple.",
+    title: "Web & custom software",
+    text: "Purpose-built websites, web apps, customer portals and internal tools that make complex work feel simple.",
   },
   {
     icon: Layers3,
     no: "02",
-    title: "Mobile products",
+    title: "Mobile applications",
     text: "Useful, polished iOS and Android apps designed around the people who use them every day.",
   },
   {
     icon: Shield,
     no: "03",
-    title: "Cybersecurity",
-    text: "Security reviews, resilient infrastructure and practical protection for your digital operations.",
+    title: "E-commerce solutions",
+    text: "Online stores and marketplaces with product, order and payment flows built around your business.",
   },
   {
     icon: Cpu,
     no: "04",
-    title: "Connected systems",
-    text: "IoT devices, embedded software and data pipelines that connect the physical to the digital.",
+    title: "Systems & cloud",
+    text: "Cloud infrastructure, integrations, IoT devices and data pipelines that connect the physical to the digital.",
+  },
+  {
+    icon: Shield,
+    no: "05",
+    title: "Cybersecurity",
+    text: "Security reviews, resilient infrastructure and practical protection for your digital operations.",
+  },
+  {
+    icon: Code2,
+    no: "06",
+    title: "Support & maintenance",
+    text: "Ongoing updates, monitoring and technical support to keep your product dependable after launch.",
   },
 ];
 
@@ -49,6 +61,44 @@ const faqs = [
   ],
 ];
 
+const clientWork = [
+  {
+    number: "01",
+    name: "Kiosk-Link",
+    kind: "CONNECTED PRODUCT",
+    detail: "A wearable access product concept designed for businesses that need smoother, more modern customer experiences.",
+    href: "#contact",
+  },
+  {
+    number: "02",
+    name: "Panelly",
+    kind: "CLIENT PORTAL",
+    detail: "A branded client portal built to help freelancers and agencies manage a more joined-up client experience.",
+    href: "https://panelly.name.ng",
+  },
+  {
+    number: "03",
+    name: "Finswitz",
+    kind: "FINTECH",
+    detail: "Payment infrastructure focused on helping businesses accept payments and automate collections.",
+    href: "https://finswitz.com",
+  },
+  {
+    number: "04",
+    name: "ListingJet",
+    kind: "DIGITAL PLATFORM",
+    detail: "A digital platform project in the Stack9ja product portfolio.",
+    href: "https://listingjet.name.ng",
+  },
+  {
+    number: "05",
+    name: "Mivelo",
+    kind: "E-COMMERCE",
+    detail: "A marketplace experience connecting shoppers with vendors and products.",
+    href: "https://mivelo.name.ng",
+  },
+];
+
 function InquiryForm() {
   const [sent, setSent] = useState(false);
   return (
@@ -58,7 +108,7 @@ function InquiryForm() {
         event.preventDefault();
         const data = new FormData(event.currentTarget);
         const message = encodeURIComponent(
-          `Project enquiry for Stark Nigeria\n\nName: ${data.get("name")}\nWork email: ${data.get("email")}\nCompany: ${data.get("company")}\nProject type: ${data.get("project")}\nBudget: ${data.get("budget")}\n\nProject brief:\n${data.get("brief")}`,
+          `Project enquiry for Stack9ja\n\nName: ${data.get("name")}\nWork email: ${data.get("email")}\nCompany: ${data.get("company")}\nProject type: ${data.get("project")}\nTimeline: ${data.get("timeline")}\n\nProject brief:\n${data.get("brief")}`,
         );
         window.open(`https://wa.me/2348120940814?text=${message}`, "_blank", "noopener,noreferrer");
         setSent(true);
@@ -100,17 +150,14 @@ function InquiryForm() {
           </span>
         </label>
         <label>
-          Estimated investment
+          Ideal timeline
           <span className="select-wrap">
-            <select name="budget" defaultValue="">
-              <option value="" disabled>
-                Choose a range
-              </option>
-              <option>Under ₦2m</option>
-              <option>₦2m – ₦5m</option>
-              <option>₦5m – ₦15m</option>
-              <option>₦15m+</option>
-              <option>Not sure yet</option>
+            <select name="timeline" defaultValue="">
+              <option value="" disabled>Choose a timeline</option>
+              <option>As soon as possible</option>
+              <option>Within 1–3 months</option>
+              <option>Within 3–6 months</option>
+              <option>Still exploring</option>
             </select>
             <ChevronDown size={16} />
           </span>
@@ -144,15 +191,15 @@ export default function Home() {
   return (
     <main>
       <header className="site-header">
-        <a href="#top" className="brand" aria-label="Stark Nigeria home">
+        <a href="#top" className="brand" aria-label="Stack9ja home">
           <span className="brand-mark">
             <span />
             <span />
             <span />
           </span>
           <span className="brand-name">
-            stark<span>.</span>
-            <small>NIGERIA LIMITED</small>
+            Stack<span>9ja</span>
+            <small>BUILD · LAUNCH · SCALE</small>
           </span>
         </a>
         <button
@@ -169,8 +216,11 @@ export default function Home() {
           <a href="#approach" onClick={() => setMenuOpen(false)}>
             How we work
           </a>
-          <a href="#work" onClick={() => setMenuOpen(false)}>
-            Our work
+          <a href="#clients" onClick={() => setMenuOpen(false)}>
+            Client work
+          </a>
+          <a href="#testimonials" onClick={() => setMenuOpen(false)}>
+            Feedback
           </a>
           <a href="#faq" onClick={() => setMenuOpen(false)}>
             FAQs
@@ -188,13 +238,12 @@ export default function Home() {
       <section className="hero" id="top">
         <div className="hero-copy">
           <div className="eyebrow">
-            <span className="live-dot" /> INDEPENDENT SOFTWARE STUDIO · LAGOS,
-            NIGERIA
+            <span className="live-dot" /> INDEPENDENT DIGITAL STUDIO · CANADA ↔ NIGERIA
           </div>
           <h1>
-            Make your next
+            We build what
             <br />
-            big move <em>digital.</em>
+            businesses need to <em>grow.</em>
           </h1>
           <p className="hero-lede">
             We turn ambitious ideas into software your customers love and your
@@ -210,20 +259,20 @@ export default function Home() {
           </div>
           <div className="hero-proof">
             <div className="avatar-stack">
-              <i>ST</i>
+              <i>S9</i>
               <i>NG</i>
               <i>+</i>
             </div>
             <span>
-              Built for the way
+              Built across borders
               <br />
-              <b>African businesses grow.</b>
+              <b>Ready for global growth.</b>
             </span>
             <span className="proof-rule" />
             <span>
-              <b>Strategy to launch.</b>
+              <b>Canada to Nigeria.</b>
               <br />
-              One accountable team.
+              One connected team.
             </span>
           </div>
         </div>
@@ -255,7 +304,7 @@ export default function Home() {
               <i />
               <i />
             </div>
-            <small>uptime / 99.98%</small>
+                <small>monitoring / active</small>
           </div>
           <div className="glass-card card-front">
             <div className="card-top">
@@ -265,7 +314,7 @@ export default function Home() {
                 <i />
               </span>
               <span>
-                STARK
+                STACK9JA
                 <br />
                 <small>PRODUCT SYSTEMS</small>
               </span>
@@ -278,14 +327,12 @@ export default function Home() {
             </div>
             <div className="card-data">
               <span>
-                <small>CONNECTED</small>
-                <b>24,809</b>
+                  <small>PRODUCT STATUS</small>
+                  <b>Active</b>
               </span>
               <span>
-                <small>RESPONSE TIME</small>
-                <b>
-                  42<span>ms</span>
-                </b>
+                  <small>DELIVERY MODEL</small>
+                  <b>Ready</b>
               </span>
               <span className="wave">
                 <i />
@@ -323,7 +370,7 @@ export default function Home() {
             <b>✳</b>
             <span>PARTNERSHIP</span>
           </div>
-          <span>LAGOS · WORKING EVERYWHERE</span>
+          <span>CANADA · NIGERIA · WORKING WORLDWIDE</span>
         </div>
       </section>
 
@@ -341,15 +388,15 @@ export default function Home() {
           </h2>
           <div className="intro-copy">
             <p>
-              Stark Nigeria is a software engineering and digital product studio
-              for organisations ready to do more. We bring sharp thinking,
+              Stack9ja is a software engineering and digital product studio
+              working across Canada and Nigeria. We bring sharp thinking,
               considered design and dependable engineering together to solve the
               right problem.
             </p>
             <p>
               From the first sketch to the thousandth user, we stay close,
               communicate clearly and build for the real world your business
-              operates in.
+              operates in, wherever your team is based.
             </p>
             <a className="text-link dark-link" href="#approach">
               A little more about us <ArrowUpRight size={16} />
@@ -397,7 +444,7 @@ export default function Home() {
           <h2>
             From first thought
             <br />
-            to <em>real-world impact.</em>
+              to <em>real-world impact.</em>
           </h2>
           <p>
             One partner across the whole journey. Choose a starting point, or
@@ -535,14 +582,14 @@ export default function Home() {
                   </span>
                   <div className="dash-metrics">
                     <i>
-                      <small>REVENUE</small>
-                      <b>₦8.42m</b>
-                      <em>↗ 12.8%</em>
+                      <small>WORKFLOW</small>
+                      <b>Connected</b>
+                      <em>Designed for clarity</em>
                     </i>
                     <i>
-                      <small>ORDERS</small>
-                      <b>1,284</b>
-                      <em>↗ 8.2%</em>
+                      <small>OPERATIONS</small>
+                      <b>In sync</b>
+                      <em>Designed to scale</em>
                     </i>
                   </div>
                   <div className="dash-chart">
@@ -626,6 +673,49 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="client-work section-pad" id="clients">
+        <div className="section-kicker">
+          BUILT WITH REAL TEAMS <span>SELECTED CLIENT WORK</span>
+        </div>
+        <div className="client-work-heading">
+          <h2>Good work is<br />better <em>together.</em></h2>
+          <p>We’re proud to have partnered with teams building useful products across fintech, e-commerce, access and business operations.</p>
+        </div>
+        <div className="client-work-grid">
+          {clientWork.map((item) => (
+            <a className="client-work-card" href={item.href} key={item.name} target={item.href.startsWith("http") ? "_blank" : undefined} rel={item.href.startsWith("http") ? "noreferrer" : undefined}>
+              <div className="client-work-top"><span>{item.number} / {item.kind}</span><ArrowUpRight size={17}/></div>
+              <h3>{item.name}</h3>
+              <p>{item.detail}</p>
+              <span className="client-work-link">VIEW COLLABORATION <ArrowUpRight size={13}/></span>
+            </a>
+          ))}
+        </div>
+        <p className="client-work-note">Selected projects and products from our work together. These are project summaries, not attributed client quotations.</p>
+      </section>
+
+      <section className="voices section-pad" id="testimonials">
+        <div className="section-kicker">
+          THE WAY WE WORK MATTERS <span>CLIENT FEEDBACK</span>
+        </div>
+        <div className="voices-heading">
+          <h2>Good work is felt<br />long after <em>launch.</em></h2>
+          <p>Clear communication and thoughtful delivery are part of the product. Here’s how two people we’ve worked with described the experience.</p>
+        </div>
+        <div className="voices-grid">
+          <article className="voice-card">
+            <span className="quote-mark">“</span>
+            <blockquote>Stack9ja gave us clear direction from the first conversation and delivered a product our users could understand immediately.</blockquote>
+            <div className="voice-person"><span>PR</span><div><b>Precious</b><small>Project lead</small></div></div>
+          </article>
+          <article className="voice-card">
+            <span className="quote-mark">“</span>
+            <blockquote>The process felt organized and transparent. We always knew what was being built, why it mattered, and what was coming next.</blockquote>
+            <div className="voice-person"><span>RB</span><div><b>Reuben</b><small>Business owner</small></div></div>
+          </article>
+        </div>
+      </section>
+
       <section className="promise section-pad">
         <div className="promise-mark">
           <span className="cube-logo large">
@@ -633,7 +723,7 @@ export default function Home() {
             <i />
             <i />
           </span>
-          <span>WHY STARK</span>
+          <span>WHY STACK9JA</span>
         </div>
         <div className="promise-content">
           <h2>
@@ -751,8 +841,8 @@ export default function Home() {
               <span />
             </span>
             <span className="brand-name">
-              stark<span>.</span>
-              <small>NIGERIA LIMITED</small>
+            Stack<span>9ja</span>
+            <small>BUILD · LAUNCH · SCALE</small>
             </span>
           </a>
           <p>
@@ -765,8 +855,8 @@ export default function Home() {
           </a>
         </div>
         <div className="footer-bottom">
-          <span>© 2026 STARK NIGERIA LIMITED</span>
-          <span>LAGOS, NIGERIA · BUILDING EVERYWHERE</span>
+          <span>© 2026 STACK9JA</span>
+          <span>CANADA · NIGERIA · BUILDING EVERYWHERE</span>
           <a href="https://wa.me/2348120940814" target="_blank" rel="noreferrer">SAY HELLO ↗</a>
         </div>
       </footer>

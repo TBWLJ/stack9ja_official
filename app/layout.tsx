@@ -1,36 +1,29 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: {
-    default: "Stark Nigeria | Thoughtful software for ambitious organisations",
-    template: "%s | Stark Nigeria",
+    default: "Stack9ja | Build. Launch. Scale.",
+    template: "%s | Stack9ja",
   },
   description:
-    "Stark Nigeria is an independent software engineering and digital product studio. We build custom web and mobile applications, cybersecurity systems and connected products for ambitious organisations.",
+    "Stack9ja is a digital product and software studio working across Canada and Nigeria. We build custom websites, e-commerce, web and mobile applications, business software, cloud systems and connected products.",
   keywords: [
-    "Stark Nigeria",
+    "Stack9ja",
     "custom software development Nigeria",
+    "custom software development Canada",
     "web application development",
     "mobile app development",
+    "e-commerce development",
+    "cloud systems",
+    "software maintenance",
     "cybersecurity",
     "IoT development",
     "digital product studio",
   ],
-  authors: [{ name: "Stark Nigeria Limited" }],
-  creator: "Stark Nigeria Limited",
-  publisher: "Stark Nigeria Limited",
+  authors: [{ name: "Stack9ja" }],
+  creator: "Stack9ja",
+  publisher: "Stack9ja",
   robots: {
     index: true,
     follow: true,
@@ -43,26 +36,26 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Stark Nigeria | Thoughtful software for ambitious organisations",
+    title: "Stack9ja | Build. Launch. Scale.",
     description:
-      "We turn ambitious ideas into software your customers love and your business can grow on.",
-    url: "https://starknigeria.com",
-    siteName: "Stark Nigeria",
+      "We build custom software, web and mobile applications, e-commerce and connected systems that help businesses grow.",
+    url: "https://stack9ja.com.ng",
+    siteName: "Stack9ja",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Stark Nigeria | Thoughtful software for ambitious organisations",
+    title: "Stack9ja | Build. Launch. Scale.",
     description:
-      "We turn ambitious ideas into software your customers love and your business can grow on.",
-    creator: "@starknigeria",
+      "We build custom software, web and mobile applications, e-commerce and connected systems that help businesses grow.",
+    creator: "@stack9ja",
   },
   icons: {
-    icon: "/stark-mark.svg",
-    shortcut: "/stark-mark.svg",
+    icon: "/stack9ja-mark.svg",
+    shortcut: "/stack9ja-mark.svg",
   },
-  metadataBase: new URL("https://starknigeria.com"),
+  metadataBase: new URL("https://stack9ja.com.ng"),
 };
 
 export default function RootLayout({
@@ -72,9 +65,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        {children}
-      </body>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }
