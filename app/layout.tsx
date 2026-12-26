@@ -14,30 +14,23 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Beitora — Get your Kiosk-Link Band.",
-    template: "%s | Stack9ja",
+    default: "Stark Nigeria | Thoughtful software for ambitious organisations",
+    template: "%s | Stark Nigeria",
   },
   description:
-    "Beitora is a Kiosk-Link Band that provides secure, contactless access control for businesses and organizations. With Beitora, you can easily manage access to your facilities, events, and more.",
+    "Stark Nigeria is an independent software engineering and digital product studio. We build custom web and mobile applications, cybersecurity systems and connected products for ambitious organisations.",
   keywords: [
-    "Beitora",
-    "Kiosk-Link Band",
-    "Access Control",
-    "Finswitz",
-    "Mivelo",
-    "Panelly",
-    "Fintech",
-    "Ecommerce",
-    "Client Portal",
-    "Payment Infrastructure",
-    "Secure Access",
-    "Contactless Access",
-    "Event Management",
-    "Facility Management",
+    "Stark Nigeria",
+    "custom software development Nigeria",
+    "web application development",
+    "mobile app development",
+    "cybersecurity",
+    "IoT development",
+    "digital product studio",
   ],
-  authors: [{ name: "Beitora" }],
-  creator: "Beitora",
-  publisher: "Beitora",
+  authors: [{ name: "Stark Nigeria Limited" }],
+  creator: "Stark Nigeria Limited",
+  publisher: "Stark Nigeria Limited",
   robots: {
     index: true,
     follow: true,
@@ -50,36 +43,26 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Beitora — Get your Kiosk-Link Band.",
+    title: "Stark Nigeria | Thoughtful software for ambitious organisations",
     description:
-    "Beitora is a Kiosk-Link Band that provides secure, contactless access control for businesses and organizations. With Beitora, you can easily manage access to your facilities, events, and more.",
-    url: "https://stack9ja.com.ng",
-    siteName: "Stack9Ja",
-    images: [
-      {
-        url: "https://stack9ja.com.ng/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Stack9Ja - Custom Software Solutions",
-      },
-    ],
+      "We turn ambitious ideas into software your customers love and your business can grow on.",
+    url: "https://starknigeria.com",
+    siteName: "Stark Nigeria",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Beitora — Get your Kiosk-Link Band.",
+    title: "Stark Nigeria | Thoughtful software for ambitious organisations",
     description:
-    "Beitora is a Kiosk-Link Band that provides secure, contactless access control for businesses and organizations. With Beitora, you can easily manage access to your facilities, events, and more.",
-    images: ["https://stack9ja.com.ng/og-image.png"],
-    creator: "@stack9ja", // optional
+      "We turn ambitious ideas into software your customers love and your business can grow on.",
+    creator: "@starknigeria",
   },
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    icon: "/stark-mark.svg",
+    shortcut: "/stark-mark.svg",
   },
-  metadataBase: new URL("https://stack9ja.com.ng"),
+  metadataBase: new URL("https://starknigeria.com"),
 };
 
 export default function RootLayout({
