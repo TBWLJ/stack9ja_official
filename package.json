@@ -3,12 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "node ../scripts/load-env.mjs dev",
+    "build": "node ../scripts/load-env.mjs build",
+    "start": "node ../scripts/load-env.mjs start",
+    "lint": "eslint",
+    "test": "pnpm --filter @stack9ja/api test:catalog"
   },
   "dependencies": {
+    "@stack9ja/catalog": "workspace:*",
     "@headlessui/react": "^2.2.9",
     "@heroicons/react": "^2.2.0",
     "@material-tailwind/react": "^2.1.10",

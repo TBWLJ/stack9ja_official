@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { addOns, carePlans, formatNaira, packagePriceLabel, servicePackages, type AddOn, type CarePlan, type ServicePackage } from "@stack9ja/catalog";
 import { FiArrowDownRight as ArrowDownRight, FiArrowRight as ArrowRight, FiArrowUpRight as ArrowUpRight, FiCheck as Check, FiChevronDown as ChevronDown, FiCode as Code2, FiCpu as Cpu, FiLayers as Layers3, FiMenu as Menu, FiShield as Shield, FiStar as Sparkles, FiX as X } from "react-icons/fi";
 
 const services = [
@@ -188,6 +189,21 @@ function InquiryForm() {
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [publicPackages, setPublicPackages] = useState<ServicePackage[]>(servicePackages);
+  const [publicCarePlans, setPublicCarePlans] = useState<CarePlan[]>(carePlans);
+  const [publicAddOns, setPublicAddOns] = useState<AddOn[]>(addOns);
+  useEffect(() => {
+    const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL;
+    if (!apiBase) return;
+    fetch(`${apiBase.replace(/\/$/, "")}/api/v1/catalog`)
+      .then((response) => { if (!response.ok) throw new Error("Catalogue unavailable"); return response.json(); })
+      .then((catalog: { packages?: Array<Record<string, unknown>>; carePlans?: Array<Record<string, unknown>>; addOns?: Array<Record<string, unknown>> }) => {
+        if (catalog.packages) setPublicPackages(catalog.packages.map((item) => ({ key: item.key as ServicePackage["key"], name: String(item.name), eyebrow: String(item.eyebrow ?? "A Stack9ja solution"), description: String(item.description), price: { kind: String(item.priceKind).toLowerCase() as ServicePackage["price"]["kind"], min: Number(item.priceMin), max: item.priceMax == null ? undefined : Number(item.priceMax) }, features: Array.isArray(item.features) ? item.features.map(String) : [], bestFor: String(item.bestFor ?? "Businesses with a clear digital goal") })));
+        if (catalog.carePlans) setPublicCarePlans(catalog.carePlans.map((item) => ({ key: item.key as CarePlan["key"], name: String(item.name), description: String(item.description), priceMonthly: Number(item.monthlyPrice), coverage: Array.isArray(item.includedServices) ? item.includedServices.map(String) : [], limits: String(item.supportLimits), backupFrequency: String(item.backupFrequency), updateFrequency: String(item.updateFrequency), responseTarget: String(item.responseTarget), status: "draft-configurable", autoRenewSupported: Boolean(item.autoRenewSupported), paystackPlanCode: typeof item.paystackPlanCode === "string" ? item.paystackPlanCode : undefined })));
+        if (catalog.addOns) setPublicAddOns(catalog.addOns.map((item) => ({ key: String(item.key), name: String(item.name), description: String(item.description), pricing: String(item.pricing).toLowerCase() === "fixed" ? "fixed" : "quote", oneTime: !Boolean(item.isRecurring) })));
+      })
+      .catch(() => undefined);
+  }, []);
   return (
     <main>
       <header className="site-header">
@@ -212,6 +228,9 @@ export default function Home() {
         <nav className={menuOpen ? "nav-open" : ""}>
           <a href="#services" onClick={() => setMenuOpen(false)}>
             What we do
+          </a>
+          <a href="/build" onClick={() => setMenuOpen(false)}>
+            Websites
           </a>
           <a href="#approach" onClick={() => setMenuOpen(false)}>
             How we work
@@ -246,12 +265,12 @@ export default function Home() {
             businesses need to <em>grow.</em>
           </h1>
           <p className="hero-lede">
-            We turn ambitious ideas into software your customers love and your
-            business can grow on.
+            Professional technology for real business needs. Start with a clear
+            package or work with us on a custom solution.
           </p>
           <div className="hero-actions">
-            <a className="button button-green" href="#contact">
-              Tell us what you’re building <ArrowUpRight size={17} />
+            <a className="button button-green" href="/get-started">
+              Get started <ArrowUpRight size={17} />
             </a>
             <a className="text-link" href="#services">
               Explore our capabilities <ArrowDownRight size={16} />
@@ -477,6 +496,35 @@ export default function Home() {
             Tell us about it <ArrowRight size={15} />
           </a>
         </div>
+      </section>
+
+      <section className="packages section-pad" id="packages">
+        <div className="section-kicker">PROFESSIONAL TECHNOLOGY, ACCESSIBLE PRICING <span>PRODUCTIZED SOLUTIONS</span></div>
+        <div className="packages-heading">
+          <h2>Start with the<br /><em>right-sized solution.</em></h2>
+          <p>Choose a package that meets you where your business is today. If your needs go beyond it, we’ll shape the scope with you before you commit.</p>
+        </div>
+        <div className="package-grid">
+          {publicPackages.map((item, index) => (
+            <article className={`package-card ${index === 2 ? "package-card-featured" : ""}`} key={item.key}>
+              <div className="package-eyebrow"><span>{String(index + 1).padStart(2, "0")} / PACKAGE</span>{index === 2 && <b>ONLINE STORES</b>}</div>
+              <h3>{item.name}</h3>
+              <p className="package-description">{item.description}</p>
+              <div className="package-price"><small>{item.price.kind === "quote" ? "PRICING" : item.price.kind === "range" ? "PRICE RANGE" : "ONE-TIME"}</small><strong>{packagePriceLabel(item)}</strong>{item.price.kind === "range" && <span>Final price depends on selected requirements.</span>}</div>
+              <p className="package-best">A good fit for: {item.bestFor}</p>
+              <ul>{item.features.map((feature) => <li key={feature}><Check size={14}/>{feature}</li>)}</ul>
+              <a className="package-cta" href={`/get-started?package=${item.key}`}>{item.key === "custom" ? "Discuss your project" : "Choose this package"}<ArrowUpRight size={16}/></a>
+            </article>
+          ))}
+        </div>
+        <p className="package-note">Package prices cover the listed development scope. Domain, hosting and other optional services are quoted separately and only added with your approval.</p>
+      </section>
+
+      <section className="care section-pad" id="care">
+        <div className="section-kicker">KEEP YOUR SITE IN GOOD SHAPE <span>OPTIONAL MONTHLY SUPPORT</span></div>
+        <div className="care-heading"><h2>Launch is a milestone.<br /><em>Care is ongoing.</em></h2><p>Website care is separate from your build. Choose support that fits your website; coverage and limits are shown up front.</p></div>
+        <div className="care-grid">{publicCarePlans.map((plan) => <article className="care-card" key={plan.key}><span className="care-label">{plan.name.toUpperCase()}</span><h3>{formatNaira(plan.priceMonthly)}<small>/ month</small></h3><p>{plan.description}</p><ul>{plan.coverage.map((service) => <li key={service}><Check size={13}/>{service}</li>)}</ul><div className="care-limits"><span>{plan.limits}</span><span>{plan.backupFrequency} backups · {plan.updateFrequency} updates</span><span>Response target: {plan.responseTarget}</span></div><a href={`/get-started?care=${plan.key}`}>Add to my project <ArrowUpRight size={15}/></a><small className="draft-label">Draft coverage — subject to confirmation</small></article>)}</div>
+        <div className="addon-note"><b>Optional add-ons</b><span>{publicAddOns.map((addon) => addon.name).join(" · ")}</span><small>We confirm provider-dependent and additional-scope charges before they’re added to your order.</small></div>
       </section>
 
       <section className="approach section-pad" id="approach">
