@@ -3,9 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node ../scripts/load-env.mjs dev",
-    "build": "node ../scripts/load-env.mjs build",
-    "start": "node ../scripts/load-env.mjs start",
+    "dev": "pnpm --filter @stack9ja/catalog build && next dev",
+    "prebuild": "pnpm --filter @stack9ja/catalog build",
+    "build": "next build",
+    "start": "next start",
     "lint": "eslint",
     "test": "pnpm --filter @stack9ja/api test:catalog"
   },
